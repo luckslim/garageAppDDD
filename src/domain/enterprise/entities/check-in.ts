@@ -1,10 +1,10 @@
 import { Entity } from "@/core/entities/entity";
 import type { UniqueEntityID } from "@/core/entities/unique-entity-id";
-interface CheckInProps {
+export interface CheckInProps {
   clientId: UniqueEntityID;
   typeVehicle: string;
   vehicleId: string;
-  vehiclePhoto?: string;
+  vehiclePhoto: string;
   checkInAt: Date;
   checkOutAt: Date;
 }
