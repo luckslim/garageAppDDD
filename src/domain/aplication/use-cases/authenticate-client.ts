@@ -1,4 +1,4 @@
-import { right, type Either } from "@/core/either";
+import { left, right, type Either } from "@/core/either";
 import type { Encrypter } from "../cryptography/encrypter";
 import type { HashComparer } from "../cryptography/hash-comparer";
 import type { ClientRepository } from "../repositories/client-repository";
@@ -22,19 +22,19 @@ export class AuthenticateClientUseCase {
     email,
     password,
   }: AuthenticateClienteRequest): Promise<AuthenticateClienteResponse> {
-    const student = await this.clientRepository.findByEmail(email);
-    if (!student) {
-      throw new WrongCredentialsError();
+    const client = await this.clientRepository.findByEmail(email);
+    if (!client) {
+      return left(new WrongCredentialsError());
     }
     const IsPasswordValid = await this.hashComparer.compare(
       password,
-      student.password
+      client.password
     );
     if (!IsPasswordValid) {
-      throw new WrongCredentialsError();
+      return left(new WrongCredentialsError());
     }
     const accessToken = await this.encrypter.encrypt({
-      sub: student.id.toString(),
+      sub: client.id.toString(),
     });
     return right({
       accessToken,

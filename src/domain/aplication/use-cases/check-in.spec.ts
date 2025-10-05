@@ -13,7 +13,7 @@ describe("register CheckIn", () => {
   it("should be able to register a new checkIn", async () => {
     const checkInId = MakeCheckIn();
     await sut.execute({
-      clientId: checkInId.clientId.toString(), // UniqueEntityID → string
+      clientId: checkInId.clientId?.toString(), // UniqueEntityID → string
       typeVehicle: checkInId.typeVehicle,
       vehicleId: checkInId.vehicleId,
       vehiclePhoto: checkInId.vehiclePhoto ?? undefined,

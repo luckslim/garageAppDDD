@@ -1,14 +1,17 @@
 import { Employ } from "@/domain/enterprise/entities/employ";
 import type { EmployRepository } from "../repositories/employ-repository";
+import type { NotAllowedError } from "./errors/Not-allowed-error";
+import { right, type Either } from "@/core/either";
 
 interface RegisterEmployUseCaseRequest {
   name: string;
   email: string;
   password: string;
 }
-interface RegisterEmployUseCaseResponse {
-  employ: Employ;
-}
+type RegisterEmployUseCaseResponse = Either<
+  NotAllowedError,
+  { employ: Employ }
+>;
 export class RegisterEmployUseCase {
   constructor(private employRepository: EmployRepository) {}
   async execute({
@@ -22,8 +25,8 @@ export class RegisterEmployUseCase {
       password,
     });
     const employ = await this.employRepository.create(employId);
-    return {
-      employ,
-    };
+    return right({
+      employ
+    })
   }
 }
